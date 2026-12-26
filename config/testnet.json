@@ -1,0 +1,16 @@
+{
+  "network": "TESTNET",
+  "protocol": "30 (Bell)",
+  "rpcUrl": "https://soroban-testnet.stellar.org",
+  "contractId": "CCPNZLXBLJQOBAAYEPKXU42KDIVGST4I2D2NKCPUSXZOGXGCDXNNDHOB",
+  "xlmSacId": "CDLZFC3SYJYDZT7K67VZ75HPJVIEUVNIXF47ZG2FB2RMQQVU2HHGCYSC",
+  "contractExplorerUrl": "https://stellar.expert/explorer/testnet/contract/CCPNZLXBLJQOBAAYEPKXU42KDIVGST4I2D2NKCPUSXZOGXGCDXNNDHOB",
+  "verificationTxs": {
+    "wasmUpload": "a58fae3c1c117cb825125955ede8c436637b8e43c91dc17283a015806ed3299d",
+    "contractCreate": "ec3d70a094f3772b69383b16b803b41eb570487bab3d647364dd6837cc5e27f8",
+    "createMandate": "262d46931ab8a254836c14ea8a0f019eb2f4312048e1e1bdcf9cf04d765487df",
+    "executeSpend": "4ea18e239e09be289280cd10571cf850417649bb8765ea87ca8602ddf816b7ed",
+    "revokeMandate": "b35086c8af41844cac09c23537a1e525c6c454ef52dc2a76a3282b1cff177169"
+  },
+  "deployedAt": "2026-12-26T15:47:00.000Z"
+}

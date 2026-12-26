@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    try {
+      document.querySelector('meta[name="color-scheme"]').content =
+        localStorage.getItem("color-scheme") ?? "light dark";
+    } catch (_) {}
+  </script>
+  <title>LeaseGate | Bounded Spending-Cap Escrow for AI Agents on Stellar Soroban</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand">
+        <span>LeaseGate</span>
+        <span class="pill">Protocol 30 Soroban</span>
+        <span class="pill pill-ok">Stellar Testnet</span>
+      </div>
+      <div class="topbar-actions">
+        <a id="contract-link" class="btn" href="#" target="_blank" rel="noopener">Contract Explorer</a>
+        <button id="theme-toggle" class="btn" type="button">Dark theme</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <h1>Escrowed Spending Caps for Autonomous AI Agents</h1>
+      <p>
+        Never hand an autonomous agent an uncapped wallet key. LeaseGate locks XLM inside a Protocol 30 Soroban smart contract with strict per-transaction caps, ledger expiry, SHA-256 payment receipts, and instant owner revocation.
+      </p>
+    </section>
+
+    <section class="contract-strip" aria-label="Deployment status">
+      <div><strong>Contract ID:</strong> <code id="contract-id" class="mono">Loading...</code></div>
+      <div><strong>XLM SAC:</strong> <code id="sac-id" class="mono">Loading...</code></div>
+      <div><strong>Session:</strong> <span id="session-status" class="pill">Not initialized</span></div>
+    </section>
+
+    <div class="grid-2">
+      <section class="card">
+        <h2>1. Ephemeral Testnet Actors (Friendbot)</h2>
+        <div class="stat-grid">
+          <div class="stat">
+            <div class="stat-label">Owner Balance</div>
+            <div id="bal-owner" class="stat-val">--</div>
+          </div>
+          <div class="stat">
+            <div class="stat-label">Agent Gas</div>
+            <div id="bal-agent" class="stat-val">--</div>
+          </div>
+          <div class="stat">
+            <div class="stat-label">Vendor Received</div>
+            <div id="bal-vendor" class="stat-val">--</div>
+          </div>
+        </div>
+        <p class="mono" id="actor-keys" style="color: var(--muted); font-size: 0.78rem; min-height: 2.2rem;">
+          Click below to fund fresh Owner, Agent, and Vendor Testnet accounts via Friendbot.
+        </p>
+        <div class="btn-row">
+          <button id="btn-init" class="btn btn-primary" type="button">1. Fund Ephemeral Testnet Actors</button>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>2. Lock Scoped Mandate On-Chain</h2>
+        <div class="form-grid">
+          <label>Max Escrow (XLM)
+            <input id="inp-max" type="number" min="1" step="1" value="50">
+          </label>
+          <label>Per-Tx Cap (XLM)
+            <input id="inp-cap" type="number" min="1" step="1" value="10">
+          </label>
+          <label>TTL (Ledgers)
+            <input id="inp-ttl" type="number" min="10" step="50" value="1000">
+          </label>
+          <label>Mandate Label
+            <input id="inp-label" type="text" value="Research Tool Budget">
+          </label>
+        </div>
+        <div class="btn-row">
+          <button id="btn-create" class="btn btn-primary" type="button" disabled>2. Create Mandate</button>
+          <button id="btn-revoke" class="btn btn-danger" type="button" disabled>4. Revoke &amp; Refund</button>
+        </div>
+      </section>
+    </div>
+
+    <div class="grid-2">
+      <section class="card">
+        <h2>3. Autonomous Agent Execution &amp; Guardrail Test</h2>
+        <div class="form-grid">
+          <label>Spend Amount (XLM)
+            <input id="inp-spend" type="number" min="0.1" step="0.5" value="4.5">
+          </label>
+          <label>API Endpoint / Memo
+            <input id="inp-memo" type="text" value="POST /v1/rerank (1420 tok)">
+          </label>
+        </div>
+        <div class="btn-row">
+          <button id="btn-spend" class="btn btn-primary" type="button" disabled>3a. Execute Authorized Spend</button>
+          <button id="btn-attack" class="btn btn-danger" type="button" disabled>3b. Simulate Overspend Attack (25 XLM)</button>
+        </div>
+        <p id="mandate-summary" class="mono" style="margin-top: 0.9rem; color: var(--muted);">
+          No active mandate yet.
+        </p>
+      </section>
+
+      <section class="card">
+        <h2>Live Soroban RPC &amp; Explorer Trace</h2>
+        <div id="log-box" class="log-box" aria-live="polite">
+          Waiting for Testnet session...
+        </div>
+      </section>
+    </div>
+
+    <section aria-labelledby="receipts-cap">
+      <div tabindex="0" role="region" aria-labelledby="receipts-cap" class="table-wrapper">
+        <table style="--label-2: 'Endpoint Memo'; --label-3: 'Amount (XLM)'; --label-4: 'Ledger'; --label-5: 'SHA-256 Receipt';">
+          <caption id="receipts-cap">Immutable On-Chain Payment Receipts (Read from Soroban Contract Storage)</caption>
+          <thead>
+            <tr>
+              <th scope="col">#</th>
+              <th scope="col">Endpoint Memo</th>
+              <th scope="col" class="num">Amount (XLM)</th>
+              <th scope="col" class="num">Ledger</th>
+              <th scope="col">SHA-256 Receipt Hash</th>
+            </tr>
+          </thead>
+          <tbody id="receipts-body">
+            <tr><td colspan="5" style="color: var(--muted);">No receipts recorded on-chain yet.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script src="/app.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,16 @@
+{
+  "name": "leasegate-stellar",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Programmable spending-cap and receipt-verified escrow rails for autonomous AI agents on Stellar Soroban (Protocol 30).",
+  "scripts": {
+    "dev": "node server/app.mjs",
+    "demo": "node scripts/demo_agent.mjs",
+    "deploy:testnet": "node scripts/deploy_testnet.mjs",
+    "test:api": "node --test tests/*.test.mjs"
+  },
+  "dependencies": {
+    "@stellar/stellar-sdk": "17.4.0"
+  }
+}
